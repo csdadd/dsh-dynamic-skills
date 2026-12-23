@@ -2,7 +2,7 @@
 
 This file is the shared contract between the Host half, the Client half, and tests. Keep it in sync with code.
 
-Package: `@local/dsh-dynamic-skills` (`dsh-dynamic-skills/`). Loader row id: `dynamic-skills`.
+Package: `dsh-dynamic-skills` (`dsh-dynamic-skills/`). Loader row id: `dynamic-skills`.
 DSH version to target: `0.3.0-rc.4` (`engines.dsh: ^0.3.0-rc.4`).
 
 ## Product behavior
@@ -189,7 +189,7 @@ Response envelope: success HTTP 200 `{ ok: true, result: <payload> }`; error HTT
 
 ## Client settings page (`client.js`, client-ui-owned)
 
-- Client module format: `window.__ModuleLoader__.load({ id: '@local/dsh-dynamic-skills', factory(require) { ... return { inject, apply } } })`. `require('react')` only. No imports of Harness client packages.
+- Client module format: `window.__ModuleLoader__.load({ id: 'dsh-dynamic-skills', factory(require) { ... return { inject, apply } } })`. `require('react')` only. No imports of Harness client packages.
 - `inject: ['slots', 'locale', 'configForms']`. Register locale namespace `dynamicSkills` via `ctx.locale.register('dynamicSkills', { en, zh })` in an effect; bind `t`.
 - `configForms.get('dynamic-skills')` supplies the live ConfigForm. Register a `settings.section` entry:
   - `id: 'dynamic-skills'`, `order: 110`, `label: () => t('navLabel')`, `locale: 'dynamicSkills'`, `inject: () => ({ form, hooks: { config: form } })`.

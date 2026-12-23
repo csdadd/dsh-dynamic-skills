@@ -1,6 +1,6 @@
 # Dynamic skills
 
-English | [中文](README.zh.md)
+English | [中文](README.zh.md) · [GitHub](https://github.com/csdadd/dsh-dynamic-skills)
 
 Dynamic skills lets a `SKILL.md` contain machine-local values without packaging
 toolchains or paths into the skill bundle. At session start the plugin discovers
@@ -9,15 +9,15 @@ full body when the skill is loaded. Values come from local tool discovery, the
 session workspace, environment variables, configured bindings, and optional
 probe commands.
 
-The plugin is a DSH bundle: a Host half (skill provider, scanner, settings RPC)
-and a Web Client half (the **Dynamic skills** settings page). It is installed
-in the current profile.
+The plugin is the DSH bundle `dsh-dynamic-skills`: a Host half (skill provider,
+scanner, settings RPC) and a Web Client half (the **Dynamic skills** settings
+page).
 
 ## How it works
 
 - A skill is **dynamic** when its `description`, `whenToUse`, or body contains a
   template expression such as `{{tool:python}}`. Static skills are not touched.
-- `@local/dsh-dynamic-skills` registers a skill provider named `dynamic-skills`
+- `dsh-dynamic-skills` registers a skill provider named `dynamic-skills`
   for the Host's global layer and for every live Agent's own context. Agent
   presets mount DSH's filesystem skill provider in their own, nearer layer, so
   a host-global provider alone would be shadowed regardless of rank; the
@@ -52,15 +52,31 @@ rendered one inside that layer, and is expected.
 
 ## Quick start
 
-1. **Install** the bundle from the Plugins page (**Add plugin** → local
-   directory → `D:\WorkSpace\DSH_LAB\dsh-dynamic-skills`). The bundle is already
-   installed in this profile as a link to this folder. Keep the folder in place
-   (moving or deleting it breaks the installed link); to install from elsewhere,
-   copy the folder and add that copy instead.
+1. **Install** the bundle. Pick one method (replace `desktop` with your DSH
+   profile name):
+
+   - **GitHub Release tarball** (recommended; no build step):
+
+     ```sh
+     dsh plugin --profile desktop add https://github.com/csdadd/dsh-dynamic-skills/releases/download/v1.0.0/dsh-dynamic-skills-1.0.0.tgz
+     ```
+
+   - **From source:**
+
+     ```sh
+     git clone https://github.com/csdadd/dsh-dynamic-skills.git
+     dsh plugin --profile desktop add ./dsh-dynamic-skills
+     ```
+
+   The plugin ships plain ESM JavaScript, so there is no build step. Restart
+   DSH if you installed through the CLI while the app was running. For local
+   development from a git checkout, use `dsh plugin --profile <name> add .`.
+   An npm package is not published yet; until then use the release tarball or
+   install from source.
 2. Add a skill with placeholders under a scanned root, for example
    `.dsh/skills/my-skill/SKILL.md`. A complete demo is at
-   `examples/dynamic-demo/SKILL.md`; the same file is installed at
-   `D:\WorkSpace\DSH_LAB\.dsh\skills\dynamic-demo\SKILL.md`.
+   `examples/dynamic-demo/SKILL.md`; copy it to your workspace's
+   `.dsh/skills/dynamic-demo/SKILL.md` to try it in a session.
 3. Open **Settings → Dynamic skills** (also available on the plugin's page in
    **Plugins**). Review the automatic scan results, add bindings, and save.
 4. Start a new session (or wait for the next model step in this one) and invoke
@@ -174,7 +190,7 @@ Non-Windows instructions use `{{skillDir}}/references/unix.md`.
 ```
 
 Invoke a demo with `/dynamic-demo` (or `skill({ name: "dynamic-demo" })`). The
-demo installed for this workspace also demonstrates escaping and fallbacks.
+demo also demonstrates escaping and fallbacks.
 
 ## The settings page
 

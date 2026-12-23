@@ -14,7 +14,7 @@ import { createResolver, createResolverCache, renderSkill } from './lib/host/res
 import { hasTemplate, renderTemplate } from './lib/host/template.js'
 import { registerRpcRoute } from './lib/host/api.js'
 
-export const name = '@local/dsh-dynamic-skills'
+export const name = 'dsh-dynamic-skills'
 export const inject = ['skills']
 export const Config = ConfigSchema
 

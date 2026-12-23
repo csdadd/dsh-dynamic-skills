@@ -1,7 +1,6 @@
 {
-  "name": "@local/dsh-dynamic-skills",
+  "name": "dsh-dynamic-skills",
   "version": "1.0.0",
-  "private": true,
   "description": "Dynamic skills for DeepSeek Harness: render machine-local values into SKILL.md at session time.",
   "type": "module",
   "main": "./index.js",
@@ -24,6 +23,7 @@
     "icon.svg",
     "README.md",
     "README.zh.md",
+    "CHANGELOG.md",
     "LICENSE"
   ],
   "engines": {
@@ -54,5 +54,18 @@
     "dynamic",
     "template"
   ],
-  "license": "MIT"
+  "license": "MIT",
+  "author": "csdadd",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/csdadd/dsh-dynamic-skills.git"
+  },
+  "homepage": "https://github.com/csdadd/dsh-dynamic-skills#readme",
+  "bugs": {
+    "url": "https://github.com/csdadd/dsh-dynamic-skills/issues"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
+  }
 }

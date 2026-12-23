@@ -8,10 +8,10 @@
  * service, all colors come from `--dsw-alias-*` theme tokens with fallbacks, and
  * the page talks to its Host half through one same-origin JSON RPC route.
  *
- * @module @local/dsh-dynamic-skills/client
+ * @module dsh-dynamic-skills/client
  */
 window.__ModuleLoader__.load({
-  id: '@local/dsh-dynamic-skills',
+  id: 'dsh-dynamic-skills',
   factory(require) {
     'use strict';
 

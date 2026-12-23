@@ -75,7 +75,7 @@ const code = await readFile(clientPath, 'utf8')
 vm.runInNewContext(code, sandbox, { filename: clientPath })
 check('one module registered', registrations.length === 1, String(registrations.length))
 const registration = registrations[0]
-check('module id matches package', registration?.id === '@local/dsh-dynamic-skills', registration?.id)
+check('module id matches package', registration?.id === 'dsh-dynamic-skills', registration?.id)
 check('factory is a function', typeof registration?.factory === 'function')
 
 const fakeRequire = (specifier) => {

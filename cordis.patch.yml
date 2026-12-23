@@ -3,4 +3,4 @@
 # browser half, which registers the Dynamic skills settings page.
 - insert:
     - id: dynamic-skills
-      name: '@local/dsh-dynamic-skills'
+      name: 'dsh-dynamic-skills'

@@ -1,15 +1,15 @@
 # 动态技能
 
-[English](README.md) | 中文
+[English](README.md) | 中文 · [GitHub](https://github.com/csdadd/dsh-dynamic-skills)
 
 Dynamic skills 让 `SKILL.md` 可以包含与本机相关的值，而不必把工具链或路径打包进技能包。会话开始时，插件会发现带模板的技能、为技能目录渲染其描述；加载技能时按当前会话工作区渲染完整正文。取值来自本机工具发现、会话工作区、环境变量、显式绑定以及可选的探测命令。
 
-本插件是一个 DSH bundle：Host 半边（技能提供方、扫描器、设置 RPC）与 Web Client 半边（**动态技能**设置页）。它已安装在当前 profile 中。
+本插件是 DSH bundle `dsh-dynamic-skills`：Host 半边（技能提供方、扫描器、设置 RPC）与 Web Client 半边（**动态技能**设置页）。
 
 ## 工作原理
 
 - 当技能的 `description`、`whenToUse` 或正文含有模板表达式（例如 `{{tool:python}}`）时，该技能是**动态技能**；静态技能不受影响。
-- `@local/dsh-dynamic-skills` 为 Host 全局层以及每个活动 Agent 自身的上下文注册名为 `dynamic-skills` 的技能提供方。Agent preset 会在更近的 preset 层挂载 DSH 文件系统技能提供方，因此仅注册全局提供方会因层优先级（而非 rank）被遮蔽；按 Agent 注册的提供方位于 preset 层之上，并随该 Agent 销毁（以及插件卸载）而释放。动态候选因此能胜过文件系统提供方的原始副本；静态技能仍由 DSH 文件系统技能提供方提供。
+- `dsh-dynamic-skills` 为 Host 全局层以及每个活动 Agent 自身的上下文注册名为 `dynamic-skills` 的技能提供方。Agent preset 会在更近的 preset 层挂载 DSH 文件系统技能提供方，因此仅注册全局提供方会因层优先级（而非 rank）被遮蔽；按 Agent 注册的提供方位于 preset 层之上，并随该 Agent 销毁（以及插件卸载）而释放。动态候选因此能胜过文件系统提供方的原始副本；静态技能仍由 DSH 文件系统技能提供方提供。
 - 发现发生在 DSH 构建会话技能目录时（会话首个模型步骤）。`description` 与 `whenToUse` 中的占位符此时渲染；正文中的占位符在每次加载技能时按当前会话工作区渲染。
 - 技能根目录与 DSH 本地提供方一致：`<project>/.dsh/skills`（rank 100，project root 为最近含 `.git` 的祖先，否则 cwd）、`<project>/.agents/skills`、`customSkillDirs`、`<dshHome>/skills`、`<agentsHome>/skills`。插件为动态技能分配 90/190/290/390/490 的 rank，使同一来源下渲染副本胜出。动态技能只在本地输出；非本地执行主机的查询交给支持主机感知的提供方。
 - 插件会监视已发现的技能根目录与 bundle 目录；DSH 自带的文件系统提供方也会监视默认根目录，因此通常无需重载即可刷新目录。若某些变更未被监视器捕获，可在设置页点击**刷新技能**。
@@ -19,8 +19,23 @@ Dynamic skills 让 `SKILL.md` 可以包含与本机相关的值，而不必把�
 
 ## 快速开始
 
-1. **安装** bundle：在「插件」页点击 **Add plugin** → 本地目录 → `D:\WorkSpace\DSH_LAB\dsh-dynamic-skills`。当前 profile 中已通过链接安装到本目录。请保留该目录（移动或删除会破坏已安装的链接）；若要从别处安装，请复制整个目录并添加副本。
-2. 在被扫描的根目录下添加带占位符的技能，例如 `.dsh/skills/my-skill/SKILL.md`。完整示例见 `examples/dynamic-demo/SKILL.md`，当前工作区也已安装在 `D:\WorkSpace\DSH_LAB\.dsh\skills\dynamic-demo\SKILL.md`。
+1. **安装** bundle。任选一种方式（把 `desktop` 换成实际的 DSH profile 名）：
+
+   - **GitHub Release tarball**（推荐，无需构建）：
+
+     ```sh
+     dsh plugin --profile desktop add https://github.com/csdadd/dsh-dynamic-skills/releases/download/v1.0.0/dsh-dynamic-skills-1.0.0.tgz
+     ```
+
+   - **从源码安装：**
+
+     ```sh
+     git clone https://github.com/csdadd/dsh-dynamic-skills.git
+     dsh plugin --profile desktop add ./dsh-dynamic-skills
+     ```
+
+   插件直接发布纯 ESM JavaScript，无需构建步骤。如果是在应用运行时通过 CLI 安装，请重启 DSH。从 git checkout 进行本地开发时，可用 `dsh plugin --profile <名称> add .` 链接当前目录。npm 包暂未发布，目前请使用 Release tarball 或源码安装。
+2. 在被扫描的根目录下添加带占位符的技能，例如 `.dsh/skills/my-skill/SKILL.md`。完整示例见 `examples/dynamic-demo/SKILL.md`；复制到工作区的 `.dsh/skills/dynamic-demo/SKILL.md` 即可在会话中试用。
 3. 打开**设置 → 动态技能**（在「插件」中本插件页面也可访问），查看自动扫描结果、添加绑定并保存。
 4. 新建会话（或在当前会话等待下一个模型步骤），用 `skill` 或 `/dynamic-demo` 调用技能；渲染后的内容会显示真实本机路径，而不是 `{{...}}`。
 
@@ -116,7 +131,7 @@ Windows 说明见 `{{skillDir}}\references\windows.md`。
 {{/if}}
 ```
 
-用 `/dynamic-demo`（或 `skill({ name: "dynamic-demo" })`）测试示例；当前工作区安装的示例还演示了转义与回退。
+用 `/dynamic-demo`（或 `skill({ name: "dynamic-demo" })`）测试示例；示例还演示了转义与回退。
 
 ## 设置页
 
