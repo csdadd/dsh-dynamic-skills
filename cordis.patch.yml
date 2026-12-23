@@ -1,0 +1,6 @@
+# Bundle patch layer: mount the Host half (a plain Cordis plugin). The
+# package's `dsh.client` declaration makes the Web app load ./client.js as the
+# browser half, which registers the Dynamic skills settings page.
+- insert:
+    - id: dynamic-skills
+      name: '@local/dsh-dynamic-skills'

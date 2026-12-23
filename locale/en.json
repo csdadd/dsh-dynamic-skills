@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Dynamic skills",
+    "description": "Write machine-local values into SKILL.md with placeholders: resolved tool paths, environment variables, workspace/project directories, platform details and configured probes. Bindings and auto-scan are edited in Settings → Dynamic skills (and on this plugin's page in Plugins). At session start, dynamic skills are discovered and their descriptions rendered; the full skill body is rendered when loaded, using the session workspace. Static skills are left to DSH's filesystem skill provider."
+  }
+}
