@@ -886,6 +886,8 @@ window.__ModuleLoader__.load({
   .dsk-card { padding: 12px; }
   .dsk-binding-grid { grid-template-columns: minmax(0, 1fr); }
   .dsk-header-top { flex-direction: column; align-items: stretch; }
+  /* In a column flex container the desktop flex-basis would become height. */
+  .dsk-header-copy { flex: 0 0 auto; }
   .dsk-header-toggle { padding-top: 0; }
   .dsk-header-bar { align-items: flex-start; }
   .dsk-header-bar .dsk-inline-actions { width: 100%; justify-content: flex-end; }
